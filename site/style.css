@@ -10,6 +10,12 @@
   font-weight: 300 900;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url(fonts/barlow-condensed.woff2) format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light dark;
@@ -76,13 +82,14 @@ nav a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Two projects sit side by side, and more wrap onto new rows. */
+/* Up to three side by side on a laptop. Any more wrap, and the last row fills the width. */
 main {
   flex: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
 }
 .project {
+  flex: 1 1 340px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -103,7 +110,8 @@ main {
   font-size: clamp(36px, 4.4vw, 60px);
 }
 .project p {
-  max-width: 60ch;
+  max-width: 30ch;
+  text-wrap: balance;
   margin: 8px 0 14px;
 }
 .url {
@@ -166,6 +174,47 @@ main {
   stroke-width: 1;
 }
 
+.touchline {
+  background: #14612f;
+  color: #fff;
+}
+.touchline h2,
+.touchline text {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+}
+.touchline h2 {
+  letter-spacing: 0;
+}
+.touchline svg {
+  width: 100%;
+  height: clamp(150px, 34vh, 320px);
+}
+.touchline text {
+  fill: #fff;
+  font-size: 58px;
+}
+.touchline .home {
+  fill: #b3122b;
+}
+.touchline .away {
+  fill: #1c4fa3;
+}
+.touchline .scores {
+  fill: #fff;
+}
+.touchline .score {
+  fill: #0b1420;
+  text-anchor: middle;
+}
+.touchline .time {
+  fill: #ff6a1f;
+}
+.touchline .clock {
+  fill: #0b1420;
+  font-size: 40px;
+}
+
 @media (max-width: 700px) {
   body {
     font-size: 16px;
@@ -175,6 +224,9 @@ main {
   }
   .patch svg {
     height: 120px;
+  }
+  .touchline svg {
+    height: 150px;
   }
   .art {
     padding-bottom: 16px;
