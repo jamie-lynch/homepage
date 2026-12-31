@@ -16,6 +16,13 @@
   font-weight: 700;
   font-display: swap;
 }
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light dark;
@@ -82,14 +89,14 @@ nav a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Up to three side by side on a laptop. Any more wrap, and the last row fills the width. */
+/* Two by two on a laptop. An odd one out fills the last row. */
 main {
   flex: 1;
   display: flex;
   flex-wrap: wrap;
 }
 .project {
-  flex: 1 1 340px;
+  flex: 1 1 max(340px, 34%);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -215,6 +222,69 @@ main {
   font-size: 40px;
 }
 
+.pundit {
+  background: #ffdb1f;
+  color: #141412;
+}
+.pundit h2 {
+  font-family: Archivo, Inter, sans-serif;
+  font-stretch: 118%;
+}
+.pundit svg {
+  height: clamp(150px, 34vh, 320px);
+  max-width: 100%;
+  border-radius: 12px;
+}
+.pundit .grass {
+  fill: #1f6b2c;
+}
+.pundit path,
+.pundit ellipse {
+  fill: none;
+}
+.pundit .lines {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.pundit .run {
+  stroke: #ffdb1f;
+  stroke-width: 9;
+  stroke-dasharray: 1;
+}
+.pundit .head {
+  fill: #ffdb1f;
+}
+.pundit .ring {
+  stroke: #ffdb1f;
+  stroke-width: 5;
+}
+.pundit .player {
+  fill: #fff;
+}
+.pundit:hover .run,
+.pundit:focus-visible .run {
+  animation: run 0.7s ease-out;
+}
+.pundit:hover .head,
+.pundit:focus-visible .head {
+  animation: head 0.7s step-end;
+}
+@keyframes run {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes head {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pundit path {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 700px) {
   body {
     font-size: 16px;
@@ -225,7 +295,8 @@ main {
   .patch svg {
     height: 120px;
   }
-  .touchline svg {
+  .touchline svg,
+  .pundit svg {
     height: 150px;
   }
   .art {
