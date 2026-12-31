@@ -1,0 +1,182 @@
+@font-face {
+  font-family: Inter;
+  src: url(fonts/inter.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rubik;
+  src: url(fonts/rubik.woff2) format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --ink: #1d1420;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17121a;
+    --ink: #f5eff6;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.45 Inter, system-ui, sans-serif;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+a {
+  color: inherit;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 32px;
+  padding: 24px clamp(18px, 3vw, 44px);
+}
+h1 {
+  font-size: clamp(30px, 3.4vw, 42px);
+}
+nav {
+  display: flex;
+  gap: 24px;
+}
+nav a {
+  padding: 10px 0;
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+nav a:focus-visible {
+  outline: 3px solid;
+  outline-offset: 2px;
+}
+
+/* Two projects sit side by side, and more wrap onto new rows. */
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(18px, 3vw, 44px);
+  text-decoration: none;
+}
+.project:focus-visible {
+  outline: 4px solid;
+  outline-offset: -10px;
+}
+.art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-bottom: 24px;
+}
+.project h2 {
+  font-size: clamp(36px, 4.4vw, 60px);
+}
+.project p {
+  max-width: 60ch;
+  margin: 8px 0 14px;
+}
+.url {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.project:hover .url {
+  text-decoration-thickness: 3px;
+}
+
+.acht {
+  background: #b3d4fb;
+  color: #210638;
+}
+.acht h2 {
+  font-family: Rubik, Inter, sans-serif;
+}
+.acht svg {
+  height: clamp(150px, 40vh, 380px);
+  transition: transform 0.3s;
+}
+.acht circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 20;
+  stroke-dasharray: 0.9 3.1;
+}
+.acht .on {
+  stroke: #5c00aa;
+}
+.acht .full {
+  transform: rotate(-14deg) scale(1.06);
+}
+.acht .full circle {
+  stroke: #f8504a;
+}
+
+.patch {
+  background: #d93a26;
+  color: #fff;
+}
+.patch svg {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 34vh, 320px);
+  background: #15201d;
+  border-radius: 12px;
+}
+.patch path {
+  fill: none;
+  stroke: #a9f0d1;
+  stroke-linejoin: round;
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+}
+.patch .axis {
+  stroke: #3b4d47;
+  stroke-width: 1;
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 16px;
+  }
+  .acht svg {
+    height: 150px;
+  }
+  .patch svg {
+    height: 120px;
+  }
+  .art {
+    padding-bottom: 16px;
+  }
+}
