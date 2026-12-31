@@ -2,7 +2,7 @@
 
 The front page of [jamielynch.co.uk](https://jamielynch.co.uk). It links to the projects on its subdomains.
 
-![The homepage, with a panel each for Patch, Acht and Touchline](site/preview.png)
+![The homepage, with a panel each for Patch, Acht, Touchline and Pundit](site/preview.png)
 
 It's plain HTML, CSS and a little JavaScript in `site/`, with no build step. To see it locally:
 
